@@ -1,4 +1,7 @@
 import sys
+
+from Demos.print_desktop import desktopwidth
+
 from pages import Home, Settings, Projects
 from PySide6.QtWidgets import QApplication, QFrame, QHBoxLayout
 from PySide6.QtCore import Qt
@@ -23,6 +26,9 @@ class Window(FluentWindow):
 
     def initWindow(self):
         self.resize(900,700)
+        screensize = QApplication.primaryScreen().availableGeometry()
+        #move window to center of screen
+        self.move((screensize.width() - self.width())//2 + screensize.x(), (screensize.height() - self.height())//2 + screensize.y())
         self.setWindowTitle("HackHub")
 
 if __name__ == "__main__":

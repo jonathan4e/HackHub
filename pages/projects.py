@@ -2,7 +2,18 @@
 
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QFrame, QHBoxLayout, QVBoxLayout, QStackedWidget, QWidget
-from qfluentwidgets import setFont, TitleLabel, FluentIcon as FIF, PrimaryPushButton
+from qfluentwidgets import setFont, TitleLabel, FluentIcon as FIF, PrimaryPushButton, SingleDirectionScrollArea, CardWidget
+
+
+class projectslist(CardWidget):
+    def __init__(self, project_name, parent_maker, parent=None):
+        super().__init__(parent)
+        self.setObjectName("projectslist")
+        self.project_name = project_name
+        self.parent_maker = parent_maker
+        self.hlayout = QHBoxLayout(self)
+        self.vlayout = QVBoxLayout(self)
+
 
 class Projects(QFrame):
     def __init__(self, parent=None):
@@ -15,11 +26,32 @@ class Projects(QFrame):
 
         self.projecthome = QWidget()
         layout2 = QVBoxLayout(self.projecthome)
+        layout2.setContentsMargins(20,20,20,20)
 
         self.title = TitleLabel("Projects")
-        self.button = PrimaryPushButton(FIF.ADD, "New Project")
+        self.title.setAlignment(Qt.AlignTop | Qt.AlignLeft)
+        self.button = PrimaryPushButton(FIF.ADD, "New Project", triggered=self.newproject)
         layout2.addWidget(self.title)
         layout2.addWidget(self.button, alignment=Qt.AlignRight)
 
+        self.scrollarea = SingleDirectionScrollArea(orient=Qt.Vertical, parent=self)
+        self.scrollarea.setWidgetResizable(True)
+        self.scrollarea.setFrameShape(QFrame.NoFrame)
+        self.scrollarea.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        self.scrollarea.setStyleSheet("QScrollArea{background: transparent; border: none;}")
+
+        self.scrollwidget = QWidget()
+        self.scrollwidget.setStyleSheet("QWidget{background: transparent}")
+
+        self.scrolllayout = QVBoxLayout(self.scrollwidget)
+        self.scrolllayout.setContentsMargins(0,0,0,0)
+        self.scrolllayout.setSpacing(10)
+        self.scrolllayout.setAlignment(Qt.AlignTop)
+        self.scrollarea.setWidget(self.scrollwidget)
+
+        layout2.addWidget(self.scrollarea)
 
         self.stacked_widget.addWidget(self.projecthome)
+
+    def newproject(self):
+        print("New Project to be made....")
