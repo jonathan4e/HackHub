@@ -1,6 +1,6 @@
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import QFrame, QHBoxLayout, QVBoxLayout, QWidget, QStackedWidget
-from qfluentwidgets import TitleLabel, TransparentToolButton, BodyLabel, LineEdit, PushButton, PrimaryPushButton, SwitchButton, SingleDirectionScrollArea, FluentIcon as FIF, PrimaryDropDownPushButton
+from PySide6.QtWidgets import QFrame, QHBoxLayout, QVBoxLayout, QWidget, QFileDialog
+from qfluentwidgets import TitleLabel, TransparentToolButton, SubtitleLabel, BodyLabel, LineEdit, PushButton, PrimaryPushButton, SwitchButton, SingleDirectionScrollArea, FluentIcon as FIF, PrimaryDropDownPushButton
 
 class NewProject(QFrame):
     def __init__(self, parent=None):
@@ -38,16 +38,38 @@ class NewProject(QFrame):
         formlayout.setAlignment(Qt.AlignTop)
 
         row1 = QHBoxLayout()
-        self.label1 = BodyLabel("Enter your project name:")
+        self.label1 = SubtitleLabel("Enter your project name:")
         self.label1.setContentsMargins(0,10,0,10)
         self.projname = LineEdit()
         self.projname.setPlaceholderText("a cool project")
         self.projname.setClearButtonEnabled(True)
-        row1.addWidget(self.label1)
+        #row1.addWidget(self.label1)
         row1.addWidget(self.projname)
+        formlayout.addWidget(self.label1)
         formlayout.addLayout(row1)
+
+        row2 = QHBoxLayout()
+        self.label2 = SubtitleLabel("Project Folder")
+        self.folderlocation = LineEdit()
+        self.folderlocation.setPlaceholderText("C:/hackclub/coolproject")
+        self.folderlocation.setClearButtonEnabled(True)
+        self.folderbutton = PushButton(FIF.FOLDER_ADD, "Browse")
+        self.folderbutton.clicked.connect(self.choosefolder)
+        row2.addWidget(self.folderlocation, stretch=1)
+        row2.addWidget(self.folderbutton)
+        formlayout.addWidget(self.label2)
+        formlayout.addLayout(row2)
+
+
         self.scrollarea.setWidget(self.scrollwidget)
         layout2.addWidget(self.scrollarea)
 
     def back(self):
         self.allprojects.showprojects()
+
+
+    def choosefolder(self):
+        folder = QFileDialog.getExistingDirectory(self, "Select Folder", self.folderlocation.text())
+        if folder:
+            self.folderlocation.setText(folder)
+
