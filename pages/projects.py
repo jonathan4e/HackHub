@@ -3,6 +3,7 @@
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QFrame, QHBoxLayout, QVBoxLayout, QStackedWidget, QWidget
 from qfluentwidgets import setFont, TitleLabel, FluentIcon as FIF, PrimaryPushButton, SingleDirectionScrollArea, CardWidget
+from pages.newproject import NewProject
 
 
 class projectslist(CardWidget):
@@ -30,7 +31,8 @@ class Projects(QFrame):
 
         self.title = TitleLabel("Projects")
         self.title.setAlignment(Qt.AlignTop | Qt.AlignLeft)
-        self.button = PrimaryPushButton(FIF.ADD, "New Project", triggered=self.newproject)
+        self.button = PrimaryPushButton(FIF.ADD, "New Project")
+        self.button.clicked.connect(self.newproject)
         layout2.addWidget(self.title)
         layout2.addWidget(self.button, alignment=Qt.AlignRight)
 
@@ -51,7 +53,12 @@ class Projects(QFrame):
 
         layout2.addWidget(self.scrollarea)
 
+        self.newprojectpage = NewProject(self)
         self.stacked_widget.addWidget(self.projecthome)
+        self.stacked_widget.addWidget(self.newprojectpage)
 
     def newproject(self):
-        print("New Project to be made....")
+        self.stacked_widget.setCurrentWidget(self.newprojectpage)
+
+    def showprojects(self):
+        self.stacked_widget.setCurrentWidget(self.projecthome)

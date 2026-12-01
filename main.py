@@ -1,7 +1,5 @@
 import sys
 
-from Demos.print_desktop import desktopwidth
-
 from pages import Home, Settings, Projects
 from PySide6.QtWidgets import QApplication, QFrame, QHBoxLayout
 from PySide6.QtCore import Qt
