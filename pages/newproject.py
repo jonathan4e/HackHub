@@ -38,7 +38,7 @@ class NewProject(QFrame):
         formlayout.setAlignment(Qt.AlignTop)
 
         row1 = QHBoxLayout()
-        self.label1 = BodyLabel("Enter yout project name:")
+        self.label1 = BodyLabel("Enter your project name:")
         self.label1.setContentsMargins(0,10,0,10)
         self.projname = LineEdit()
         self.projname.setPlaceholderText("a cool project")
