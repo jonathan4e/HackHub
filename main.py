@@ -7,7 +7,6 @@ from qfluentwidgets import FluentWindow, SubtitleLabel, setFont, NavigationItemP
 from qfluentwidgets import FluentIcon as FIF
 
 
-
 class Window(FluentWindow):
     def __init__(self):
         super().__init__()
@@ -19,15 +18,15 @@ class Window(FluentWindow):
 
     def initNavigation(self):
         self.addSubInterface(self.home, FIF.HOME, "Home")
+        self.addSubInterface(self.projects, FIF.FOLDER_ADD, "All Projects")
         self.addSubInterface(self.settings, FIF.SETTING, "Settings", NavigationItemPosition.BOTTOM)
-        self.addSubInterface(self.projects, FIF.FOLDER, "Projects")
 
     def initWindow(self):
         self.resize(900,700)
         screensize = QApplication.primaryScreen().availableGeometry()
-        #move window to center of screen
+        #move main window to the center of the screen
         self.move((screensize.width() - self.width())//2 + screensize.x(), (screensize.height() - self.height())//2 + screensize.y())
-        self.setWindowTitle("HackHub")
+        self.setWindowTitle("HackHub (beta)")
 
 if __name__ == "__main__":
     app = QApplication(sys.argv)

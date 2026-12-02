@@ -1,6 +1,6 @@
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QFrame, QHBoxLayout
-from qfluentwidgets import SubtitleLabel, setFont
+from qfluentwidgets import SubtitleLabel, setFont, BodyLabel
 
 class Settings(QFrame):
     def __init__(self, parent=None):

@@ -1,6 +1,7 @@
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QFrame, QHBoxLayout, QVBoxLayout, QWidget, QFileDialog
-from qfluentwidgets import TitleLabel, TransparentToolButton, SubtitleLabel, BodyLabel, LineEdit, PushButton, PrimaryPushButton, SwitchButton, SingleDirectionScrollArea, FluentIcon as FIF, PrimaryDropDownPushButton
+from pages.projectpage import projectpage
+from qfluentwidgets import TitleLabel, TransparentToolButton , EditableComboBox,  SubtitleLabel, BodyLabel, LineEdit, PushButton, PrimaryPushButton, SwitchButton, SingleDirectionScrollArea, FluentIcon as FIF, PrimaryDropDownPushButton
 
 class NewProject(QFrame):
     def __init__(self, parent=None):
@@ -8,7 +9,7 @@ class NewProject(QFrame):
         self.setObjectName("NewProject")
         self.allprojects = parent
 
-        tophead = QHBoxLayout()
+        tophead = QHBoxLayout(self)
         tophead.setSpacing(10)
 
         self.backbutton = TransparentToolButton(FIF.RETURN, "Back")
@@ -60,6 +61,22 @@ class NewProject(QFrame):
         formlayout.addWidget(self.label2)
         formlayout.addLayout(row2)
 
+        row3 = QHBoxLayout()
+        row3.setSpacing(8)
+        self.label3 = SubtitleLabel("Hackatime Project")
+        self.hackatimecombobox = EditableComboBox()
+        self.hackatimecombobox.setPlaceholderText("a cool project")
+        self.hackatimecombobox.addItems(["hackhub", "phantom", "haven"])  #temporary placeholder for now
+        self.hackatimecombobox.setClearButtonEnabled(True)
+        self.hackatimecombobox.setCurrentIndex(-1)
+        #row3.addWidget(self.label3)
+        row3.addWidget(self.hackatimecombobox)
+        formlayout.addWidget(self.label3)
+        formlayout.addLayout(row3)
+
+        self.createproject = PrimaryPushButton("Create New Project")
+        formlayout.addWidget(self.createproject, alignment = Qt.AlignRight)
+        self.createproject.clicked.connect(self.createnewproject)
 
         self.scrollarea.setWidget(self.scrollwidget)
         layout2.addWidget(self.scrollarea)
@@ -67,6 +84,13 @@ class NewProject(QFrame):
     def back(self):
         self.allprojects.showprojects()
 
+    def createnewproject(self):
+            projectname = self.projname.text().strip()
+            projectfolder = self.folderlocation.text().strip()
+            hackatimeproject = self.hackatimecombobox.currentText()
+            self.projectpage = projectpage(projectname, self.allprojects)
+            self.allprojects.stacked_widget.addWidget(self.projectpage)
+            self.allprojects.stacked_widget.setCurrentWidget(self.projectpage)
 
     def choosefolder(self):
         folder = QFileDialog.getExistingDirectory(self, "Select Folder", self.folderlocation.text())
