@@ -68,6 +68,10 @@ class projectpage(QFrame):
         layout.setAlignment(Qt.AlignTop | Qt.AlignLeft)
         layout.addLayout(topbar)
 
+        cardsrow = QHBoxLayout()
+        cardsrow.setSpacing(20)
+        cardsrow.setAlignment(Qt.AlignVCenter)
+
         maxgoal = 100 #for now
         currentvalue = 63 #for now
         self.todaysgoal = card(heading = "Today's Goal", subtitle = "Complete today's goals!", value = currentvalue, maximum = maxgoal)
@@ -76,8 +80,10 @@ class projectpage(QFrame):
         self.timewidget = timecard(project_name=project_name, time="02:00:00")
         self.timewidget.setFixedSize(260,260)
 
-        layout.addWidget(self.todaysgoal)
-        layout.addWidget(self.timewidget)
+        cardsrow.addWidget(self.todaysgoal)
+        cardsrow.addWidget(self.timewidget)
+
+        layout.addLayout(cardsrow)
 
 
     def back(self):
