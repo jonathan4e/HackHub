@@ -28,6 +28,24 @@ class card(ElevatedCardWidget):
         cardlayout.addWidget(self.cardsubtitle)
         cardlayout.addWidget(self.progressring, alignment = Qt.AlignCenter)
 
+class timecard(ElevatedCardWidget):
+    def __init__(self, project_name, time, parent=None):
+        super().__init__(parent=parent)
+        self.setObjectName("timecard")
+
+        cardlayout = QVBoxLayout(self)
+        cardlayout.setContentsMargins(20,20,20,20)
+        cardlayout.setAlignment(Qt.AlignCenter)
+
+        self.cardtitle = TitleLabel("Time spent on ", project_name)
+        self.cardtitle.setAlignment(Qt.AlignCenter)
+
+        self.timetext = TitleLabel(time)
+        self.timetext.setAlignment(Qt.AlignCenter)
+
+        cardlayout.addWidget(self.cardtitle)
+        cardlayout.addWidget(self.timetext)
+
 class projectpage(QFrame):
     def __init__(self, project_name, parent=None):
         super().__init__(parent)
@@ -54,7 +72,13 @@ class projectpage(QFrame):
         currentvalue = 63 #for now
         self.todaysgoal = card(heading = "Today's Goal", subtitle = "Complete today's goals!", value = currentvalue, maximum = maxgoal)
         self.todaysgoal.setFixedSize(260,260)
+
+        self.timewidget = timecard(project_name=project_name, time="02:00:00")
+        self.timewidget.setFixedSize(260,260)
+
         layout.addWidget(self.todaysgoal)
+        layout.addWidget(self.timewidget)
+
 
     def back(self):
         self.allprojects.showprojects()
