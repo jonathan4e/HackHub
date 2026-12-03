@@ -46,6 +46,18 @@ class timecard(ElevatedCardWidget):
         cardlayout.addWidget(self.cardtitle)
         cardlayout.addWidget(self.timetext)
 
+class gitcard(ElevatedCardWidget):
+    def __init__(self, parent=None):
+        super().__init__(parent=parent)
+        self.setObjectName("gitcard")
+
+        gitcardlayout = QVBoxLayout(self)
+        gitcardlayout.setContentsMargins(20,20,20,20)
+        gitcardlayout.setSpacing(10)
+
+        self.cardtitle = TitleLabel("Git Repo")
+        gitcardlayout.addWidget(self.cardtitle)
+
 class projectpage(QFrame):
     def __init__(self, project_name, parent=None):
         super().__init__(parent)
@@ -80,10 +92,14 @@ class projectpage(QFrame):
         self.timewidget = timecard(project_name=project_name, time="02:00:00")
         self.timewidget.setFixedSize(260,260)
 
+        self.gitwidget = gitcard()
+
         cardsrow.addWidget(self.todaysgoal)
         cardsrow.addWidget(self.timewidget)
 
         layout.addLayout(cardsrow)
+        layout.addWidget(self.gitwidget, alignment = Qt.AlignLeft)
+
 
 
     def back(self):
