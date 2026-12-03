@@ -28,7 +28,6 @@ class Projects(QFrame):
 
         self.projecthome = QWidget()
         layout2 = QVBoxLayout(self.projecthome)
-        layout2.addItem(TitleLabel("Project Name"))
         layout2.setContentsMargins(20,20,20,20)
 
         self.title = TitleLabel("Project Name")

@@ -9,7 +9,7 @@ class NewProject(QFrame):
         self.setObjectName("NewProject")
         self.allprojects = parent
 
-        tophead = QHBoxLayout(self)
+        tophead = QHBoxLayout()
         tophead.setSpacing(10)
 
         self.backbutton = TransparentToolButton(FIF.RETURN, "Back")
@@ -80,6 +80,7 @@ class NewProject(QFrame):
 
         self.scrollarea.setWidget(self.scrollwidget)
         layout2.addWidget(self.scrollarea)
+
 
     def back(self):
         self.allprojects.showprojects()

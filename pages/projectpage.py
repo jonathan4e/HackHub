@@ -1,6 +1,32 @@
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QFrame, QHBoxLayout, QVBoxLayout, QWidget
-from qfluentwidgets import TransparentToolButton, PrimaryPushButton, SingleDirectionScrollArea, FluentIcon as FIF, TitleLabel, SubtitleLabel, BodyLabel, ProgressRing, ProgressBar
+from qfluentwidgets import TransparentToolButton, PrimaryPushButton, ElevatedCardWidget, SingleDirectionScrollArea, FluentIcon as FIF, TitleLabel, SubtitleLabel, BodyLabel, ProgressRing, ProgressBar
+
+class card(ElevatedCardWidget):
+    def __init__(self, heading , subtitle, maximum, value, parent=None):
+        super().__init__(parent=parent)
+        self.setObjectName("card")
+
+        cardlayout = QVBoxLayout(self)
+        cardlayout.setContentsMargins(20,20,20,20)
+        cardlayout.setAlignment(Qt.AlignCenter)
+
+        self.cardtitle = TitleLabel(heading)
+        self.cardtitle.setAlignment(Qt.AlignCenter)
+        self.cardsubtitle = SubtitleLabel(subtitle)
+        self.cardsubtitle.setAlignment(Qt.AlignCenter)
+
+        self.progressring = ProgressRing()
+        self.progressring.setFixedSize(120,120)
+        self.progressring.setStrokeWidth(10)
+        self.progressring.setRange(0, maximum)
+        self.progressring.setValue(value)
+        self.progressring.setTextVisible(True)
+        self.progressring.setFormat("%p%")
+
+        cardlayout.addWidget(self.cardtitle)
+        cardlayout.addWidget(self.cardsubtitle)
+        cardlayout.addWidget(self.progressring, alignment = Qt.AlignCenter)
 
 class projectpage(QFrame):
     def __init__(self, project_name, parent=None):
@@ -10,7 +36,8 @@ class projectpage(QFrame):
 
         topbar = QHBoxLayout()
         topbar.setSpacing(10)
-        self.backbutton = TransparentToolButton(FIF.RETURN, "Back")
+        self.backbutton = TransparentToolButton(FIF.RETURN)
+        self.backbutton.setToolTip("Back to Projects")
         self.backbutton.clicked.connect(self.back)
         self.title= TitleLabel(project_name)
         topbar.addWidget(self.backbutton)
@@ -18,7 +45,16 @@ class projectpage(QFrame):
         topbar.addStretch()
         topbar.setAlignment(Qt.AlignTop | Qt.AlignLeft)
 
-        self.setLayout(topbar)
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(20,20,20,20)
+        layout.setAlignment(Qt.AlignTop | Qt.AlignLeft)
+        layout.addLayout(topbar)
+
+        maxgoal = 100 #for now
+        currentvalue = 63 #for now
+        self.todaysgoal = card(heading = "Today's Goal", subtitle = "Complete today's goals!", value = currentvalue, maximum = maxgoal)
+        self.todaysgoal.setFixedSize(260,260)
+        layout.addWidget(self.todaysgoal)
 
     def back(self):
         self.allprojects.showprojects()
