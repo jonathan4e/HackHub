@@ -63,6 +63,9 @@ class gitcard(ElevatedCardWidget):
         self.commitinput.setClearButtonEnabled(True)
         gitcardlayout.addWidget(self.commitinput)
 
+        gitbuttons = QHBoxLayout()
+        gitbuttons.setSpacing(10)
+
         self.commitbutton = PushButton(FIF.ACCEPT, "Commit", self)
         self.commitbutton.setToolTip("Commit changes to the repository")
         self.commitbutton.clicked.connect(self.commit)
@@ -71,8 +74,10 @@ class gitcard(ElevatedCardWidget):
         self.pushbutton.setToolTip("Push changes to repository")
         self.pushbutton.clicked.connect(self.push)
 
-        gitcardlayout.addWidget(self.commitbutton)
-        gitcardlayout.addWidget(self.pushbutton)
+        gitbuttons.addWidget(self.pushbutton)
+        gitbuttons.addWidget(self.commitbutton)
+
+        gitcardlayout.addLayout(gitbuttons)
 
     def commit(self):
         pass
@@ -113,15 +118,14 @@ class projectpage(QFrame):
         self.timewidget = timecard(project_name=project_name, time="02:00:00")
         self.timewidget.setFixedSize(260,260)
 
-        self.gitwidget = gitcard()
 
         cardsrow.addWidget(self.todaysgoal)
         cardsrow.addWidget(self.timewidget)
 
         layout.addLayout(cardsrow)
-        layout.addWidget(self.gitwidget, alignment = Qt.AlignLeft)
 
-
+        self.gitwidget = gitcard(parent=self)
+        layout.addWidget(self.gitwidget)
 
     def back(self):
         self.allprojects.showprojects()
