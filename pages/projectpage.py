@@ -1,6 +1,6 @@
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QFrame, QHBoxLayout, QVBoxLayout, QWidget
-from qfluentwidgets import TransparentToolButton, PrimaryPushButton, ElevatedCardWidget, SingleDirectionScrollArea, FluentIcon as FIF, TitleLabel, SubtitleLabel, BodyLabel, ProgressRing, ProgressBar
+from qfluentwidgets import TransparentToolButton, LineEdit,PushButton,  PrimaryPushButton, ElevatedCardWidget, SingleDirectionScrollArea, FluentIcon as FIF, TitleLabel, SubtitleLabel, BodyLabel, ProgressRing, ProgressBar
 
 class card(ElevatedCardWidget):
     def __init__(self, heading , subtitle, maximum, value, parent=None):
@@ -57,6 +57,27 @@ class gitcard(ElevatedCardWidget):
 
         self.cardtitle = TitleLabel("Git Repo")
         gitcardlayout.addWidget(self.cardtitle)
+
+        self.commitinput = LineEdit(self)
+        self.commitinput.setPlaceholderText("Commit message...")
+        self.commitinput.setClearButtonEnabled(True)
+        gitcardlayout.addWidget(self.commitinput)
+
+        self.commitbutton = PushButton(FIF.ACCEPT, "Commit", self)
+        self.commitbutton.setToolTip("Commit changes to the repository")
+        self.commitbutton.clicked.connect(self.commit)
+
+        self.pushbutton = PrimaryPushButton(FIF.SYNC, "Push", self)
+        self.pushbutton.setToolTip("Push changes to repository")
+        self.pushbutton.clicked.connect(self.push)
+
+        gitcardlayout.addWidget(self.commitbutton)
+        gitcardlayout.addWidget(self.pushbutton)
+
+    def commit(self):
+        pass
+    def push(self):
+        pass
 
 class projectpage(QFrame):
     def __init__(self, project_name, parent=None):
