@@ -129,3 +129,6 @@ class projectpage(QFrame):
 
     def back(self):
         self.allprojects.showprojects()
+
+    def setprojectname(self, project_name):
+        self.setWindowTitle(project_name)
