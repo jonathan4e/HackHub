@@ -1,19 +1,46 @@
 #page inspo from my previous project discosmith - https://github.com/jonathan4e/Discosmith
 
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt, QSize
 from PySide6.QtWidgets import QFrame, QHBoxLayout, QVBoxLayout, QStackedWidget, QWidget
-from qfluentwidgets import setFont, TitleLabel, FluentIcon as FIF, PrimaryPushButton, SingleDirectionScrollArea, CardWidget
+from qfluentwidgets import setFont, CaptionLabel, TitleLabel, FluentIcon as FIF, PrimaryPushButton, SingleDirectionScrollArea, CardWidget, TransparentToolButton, BodyLabel
 from pages.newproject import NewProject
 
 class projectslist(CardWidget):
-    def __init__(self, project_name, parent_maker, parent=None):
+    def __init__(self, project_name, parent_maker, project_folder, parent=None):
         super().__init__(parent)
         self.setObjectName("projectslist")
         self.project_name = project_name
         self.parent_maker = parent_maker
+        self.project_folder = project_folder
         self.hlayout = QHBoxLayout(self)
-        self.vlayout = QVBoxLayout(self)
+        self.vlayout = QVBoxLayout()
+
+        self.projectlogo = TransparentToolButton(FIF.ROBOT, self)
+        self.projectlogo.setFixedSize(48,48)
+        self.projectlogo.setIconSize(QSize(28,28))
+
+        self.projecttitle = BodyLabel(project_name, self)
+        self.projectpath = CaptionLabel(f"{self.project_folder}", self)
+
+        self.vlayout.setContentsMargins(0,0,0,0)
+        self.vlayout.addSpacing(2)
+        self.vlayout.addWidget(self.projecttitle,0, Qt.AlignVCenter)
+        self.vlayout.addWidget(self.projectpath,0 , Qt.AlignVCenter)
+
+        self.open = PrimaryPushButton("Open", self)
+        self.open.clicked.connect(self.openproject)
+
+        self.hlayout.setContentsMargins(15,12,5,12)
+        self.hlayout.setSpacing(15)
+        self.hlayout.addWidget(self.projectlogo, 0 , Qt.AlignVCenter)
+        self.hlayout.addLayout(self.vlayout)
+        self.hlayout.addStretch(1)
+        self.hlayout.addWidget(self.open,0, Qt.AlignRIght | Qt.AlignVCenter)
+        self.hlayout.addWidget(self.more,0,Qt.AlignRight | Qt.AlignVCenter)
+
+    def openproject(self):
+        pass
 
 
 class Projects(QFrame):
@@ -57,6 +84,8 @@ class Projects(QFrame):
         self.newprojectpage = NewProject(self)
         self.stacked_widget.addWidget(self.projecthome)
         self.stacked_widget.addWidget(self.newprojectpage)
+
+
 
     def newproject(self):
         self.stacked_widget.setCurrentWidget(self.newprojectpage)

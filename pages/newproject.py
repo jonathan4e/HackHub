@@ -93,6 +93,17 @@ class NewProject(QFrame):
             self.allprojects.stacked_widget.addWidget(self.projectpage)
             self.allprojects.stacked_widget.setCurrentWidget(self.projectpage)
 
+            from pathlib import Path
+            if Path(projectname).exists():
+                print("folder alr exists")
+            else:
+                Path(projectname).mkdir(parents=True, exist_ok=True)
+                with open(f"{projectname}/.env" , "x") as f:
+                    f.write(f"PROJECT_NAME={projectname}\n")
+                    f.write(f"PROJECT_FOLDER={projectfolder}\n")
+                    f.write(f"HACKTIME_PROJECT={hackatimeproject}\n")
+
+
     def choosefolder(self):
         folder = QFileDialog.getExistingDirectory(self, "Select Folder", self.folderlocation.text())
         if folder:
